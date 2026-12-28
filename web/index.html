@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Circuit Breaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração interativa</span>
+    <h1>Laboratório de Circuit Breaker</h1>
+    <p class="sub">Quando o serviço chamado falha três vezes seguidas, o circuito abre e as próximas chamadas são recusadas na hora, sem esperar o tempo limite de cada uma. Depois de oito segundos, uma única chamada de prova testa se o serviço voltou. Derrube o serviço, chame algumas vezes e depois restaure o serviço para ver a prova fechar o circuito.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="balde-linha">
+      <div>
+        <span class="rotulo">Estado do circuito</span>
+        <span class="selo baixa" id="estado"><span class="ponto"></span> fechado</span>
+      </div>
+      <div>
+        <span class="rotulo">Serviço chamado</span>
+        <span class="selo baixa" id="servico"><span class="ponto"></span> no ar</span>
+      </div>
+    </div>
+    <div class="acoes">
+      <button class="primario" id="chamar" type="button">Chamar o serviço</button>
+      <button class="secundario" id="alternar" type="button">Derrubar o serviço</button>
+      <button class="secundario" id="reiniciar" type="button">Reiniciar</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Fechado conta falhas</h2>
+      <p>As chamadas passam normalmente. Um sucesso zera a contagem, e três falhas seguidas abrem o circuito.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Aberto recusa na hora</h2>
+      <p>Nenhuma chamada toca o serviço durante o intervalo. Quem chama recebe a recusa imediata ou uma resposta alternativa, como o último valor conhecido.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Meio-aberto faz a prova</h2>
+      <p>Passado o intervalo, uma única chamada de prova decide: se acerta, o circuito fecha; se falha, abre por outro intervalo inteiro.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes em
+    <a href="https://github.com/LowM1nt/circuit-breaker-lab">github.com/LowM1nt/circuit-breaker-lab</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
