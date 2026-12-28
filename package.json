@@ -1,0 +1,1 @@
+{"description":"Laboratório de circuit breaker: falha repetida abre o circuito, chamada é recusada na hora e uma prova testa a volta do serviço.","name":"circuit-breaker-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
